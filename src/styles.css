@@ -1,0 +1,675 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * "La Joie De Ma Lumière Brillante" — Marginalia ledger.
+ * Aged paper, ink-dark serif type, oxblood wax-seal accent.
+ */
+@theme {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-oxblood: var(--oxblood);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Mrs Saint Delafield", cursive;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sheet: 0 20px 50px oklch(0.216 0.006 56 / 0.12);
+}
+
+@keyframes paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-paper {
+  animation: paper-in 0.8s var(--ease-out-expo) both;
+}
+
+@utility paper-grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  }
+}
+
+@utility drawer-grain {
+  background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+}
+
+/*
+ * Theme transition — a fresh sheet of the newly chosen paper sweeps down over
+ * the page, like turning to a clean leaf in the ledger. Color tokens beneath
+ * cross-fade in sync so nothing snaps.
+ */
+@keyframes theme-wash {
+  0% {
+    transform: translateY(-100%);
+  }
+  42% {
+    transform: translateY(0);
+  }
+  58% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+html.theme-washing::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-color: var(--paper);
+  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  animation: theme-wash 0.85s var(--ease-out-expo);
+  box-shadow: 0 18px 40px oklch(0.2 0.01 60 / 0.35);
+}
+
+/* Smoothly cross-fade the ink/paper tokens while the sheet covers the page. */
+html.theme-washing body,
+html.theme-washing * {
+  transition: background-color 0.6s var(--ease-out-expo),
+    color 0.6s var(--ease-out-expo), border-color 0.6s var(--ease-out-expo);
+}
+
+/*
+ * Notebook page-flip navigation transition — an open-spread cotton leaf turns
+ * across the center spine while a feathered paper veil masks the route swap.
+ */
+.notebook-flip-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+@keyframes notebook-sweep-in-out-forward {
+  0% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.94;
+  }
+  48% {
+    opacity: 0.98;
+  }
+  76% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.notebook-sweep {
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in oklab, var(--ink) 8%, transparent) 0%,
+      transparent 68%
+    ),
+    url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  will-change: opacity;
+}
+
+.notebook-sweep-forward {
+  animation: notebook-sweep-in-out-forward 0.76s cubic-bezier(0.32, 0.08, 0.24, 1) both;
+}
+
+.notebook-sweep-backward {
+  animation: notebook-sweep-in-out-forward 0.76s cubic-bezier(0.32, 0.08, 0.24, 1) both;
+}
+
+@keyframes notebook-spine-fade {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.notebook-spine-crease-center {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 54px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    color-mix(in oklab, var(--ink) 14%, transparent) 47%,
+    color-mix(in oklab, var(--ink) 24%, transparent) 50%,
+    color-mix(in oklab, var(--ink) 12%, transparent) 54%,
+    transparent 100%
+  );
+  animation: notebook-spine-fade 0.76s ease both;
+}
+
+@keyframes notebook-leaf-turn-forward {
+  0% {
+    opacity: 0;
+    transform: rotateY(0deg) translateZ(1px) skewY(0deg);
+    box-shadow: -8px 0 24px color-mix(in oklab, var(--ink) 0%, transparent);
+  }
+  12% {
+    opacity: 1;
+    transform: rotateY(-12deg) translateZ(8px) skewY(-0.6deg);
+    box-shadow: -14px 12px 32px color-mix(in oklab, var(--ink) 18%, transparent);
+  }
+  44% {
+    opacity: 1;
+    transform: rotateY(-88deg) translateZ(34px) skewY(-2deg);
+    box-shadow: -24px 18px 48px color-mix(in oklab, var(--ink) 32%, transparent);
+  }
+  78% {
+    opacity: 1;
+    transform: rotateY(-164deg) translateZ(8px) skewY(0.8deg);
+    box-shadow: 12px 10px 28px color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+  92% {
+    opacity: 0.7;
+    transform: rotateY(-178deg) translateZ(1px) skewY(0deg);
+    box-shadow: 4px 4px 14px color-mix(in oklab, var(--ink) 8%, transparent);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-180deg) translateZ(0px) skewY(0deg);
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes notebook-leaf-turn-backward {
+  0% {
+    opacity: 0;
+    transform: rotateY(0deg) translateZ(1px) skewY(0deg);
+    box-shadow: 8px 0 24px color-mix(in oklab, var(--ink) 0%, transparent);
+  }
+  12% {
+    opacity: 1;
+    transform: rotateY(12deg) translateZ(8px) skewY(0.6deg);
+    box-shadow: 14px 12px 32px color-mix(in oklab, var(--ink) 18%, transparent);
+  }
+  44% {
+    opacity: 1;
+    transform: rotateY(88deg) translateZ(34px) skewY(2deg);
+    box-shadow: 24px 18px 48px color-mix(in oklab, var(--ink) 32%, transparent);
+  }
+  78% {
+    opacity: 1;
+    transform: rotateY(164deg) translateZ(8px) skewY(-0.8deg);
+    box-shadow: -12px 10px 28px color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+  92% {
+    opacity: 0.7;
+    transform: rotateY(178deg) translateZ(1px) skewY(0deg);
+    box-shadow: -4px 4px 14px color-mix(in oklab, var(--ink) 8%, transparent);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(180deg) translateZ(0px) skewY(0deg);
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes notebook-leaf-close {
+  0% {
+    opacity: 0;
+    transform: rotateY(108deg) translateZ(20px);
+    box-shadow: -20px 10px 44px color-mix(in oklab, var(--ink) 28%, transparent);
+  }
+  20% {
+    opacity: 1;
+    transform: rotateY(42deg) translateZ(14px);
+    box-shadow: -16px 10px 36px color-mix(in oklab, var(--ink) 24%, transparent);
+  }
+  48% {
+    opacity: 1;
+    transform: rotateY(0deg) translateZ(0px);
+    box-shadow: 0 10px 30px color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+  82% {
+    opacity: 0.9;
+    transform: rotateY(-10deg) translateZ(6px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-24deg) translateZ(10px);
+  }
+}
+
+.notebook-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.notebook-leaf-forward {
+  left: 50%;
+  width: 52%;
+  transform-origin: left center;
+  animation: notebook-leaf-turn-forward 0.76s cubic-bezier(0.32, 0.08, 0.24, 1) both;
+}
+
+.notebook-leaf-backward {
+  right: 50%;
+  width: 52%;
+  transform-origin: right center;
+  animation: notebook-leaf-turn-backward 0.76s cubic-bezier(0.32, 0.08, 0.24, 1) both;
+}
+
+.notebook-leaf-close {
+  left: 0;
+  width: 100%;
+  transform-origin: left center;
+  animation: notebook-leaf-close 0.76s cubic-bezier(0.32, 0.08, 0.24, 1) both;
+}
+
+.notebook-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+}
+
+.notebook-face-front {
+  background-color: var(--sheet);
+  box-shadow: inset 1px 0 0 color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+.notebook-face-back {
+  background-color: var(--paper);
+  transform: rotateY(180deg);
+  box-shadow: inset -1px 0 0 color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+.notebook-ruled-lines {
+  position: absolute;
+  inset: 72px 8% 48px 8%;
+  opacity: 0.42;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    color-mix(in oklab, var(--ink) 10%, transparent) 35px,
+    color-mix(in oklab, var(--ink) 10%, transparent) 36px
+  );
+}
+
+.notebook-margin-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44px;
+  width: 1px;
+  background: color-mix(in oklab, var(--oxblood) 24%, transparent);
+}
+
+.notebook-margin-rule-back {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 44px;
+  width: 1px;
+  background: color-mix(in oklab, var(--oxblood) 20%, transparent);
+}
+
+.notebook-inner-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 68px;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--ink) 16%, transparent) 0%,
+    color-mix(in oklab, var(--ink) 5%, transparent) 38%,
+    transparent 100%
+  );
+}
+
+.notebook-inner-gutter-back {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 68px;
+  background: linear-gradient(
+    to left,
+    color-mix(in oklab, var(--ink) 16%, transparent) 0%,
+    color-mix(in oklab, var(--ink) 5%, transparent) 38%,
+    transparent 100%
+  );
+}
+
+.notebook-leaf-specular {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    color-mix(in oklab, var(--sheet) 42%, transparent) 48%,
+    transparent 82%
+  );
+  opacity: 0.55;
+}
+
+@keyframes notebook-ribbon-pulse {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.85);
+  }
+  25% {
+    opacity: 0.65;
+    transform: translateY(0) scaleY(1);
+  }
+  75% {
+    opacity: 0.65;
+    transform: translateY(0) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.9);
+  }
+}
+
+.notebook-ribbon {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 112px;
+  background: linear-gradient(
+    to bottom,
+    var(--oxblood),
+    color-mix(in oklab, var(--oxblood) 30%, transparent)
+  );
+  animation: notebook-ribbon-pulse 0.76s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook-flip-stage {
+    display: none;
+  }
+}
+
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Theme 1 — Soft Linen (default) */
+  --paper: oklch(0.958 0.015 90.2);
+  --sheet: oklch(0.988 0.008 90);
+  --ink: oklch(0.216 0.006 56);
+  --oxblood: oklch(0.394 0.133 25.7);
+  --on-accent: oklch(0.985 0.01 86);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--oxblood);
+  --primary-foreground: var(--on-accent);
+  --secondary: color-mix(in oklab, var(--paper) 88%, var(--ink));
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--paper) 88%, var(--ink));
+  --muted-foreground: color-mix(in oklab, var(--ink) 65%, var(--paper));
+  --accent: var(--oxblood);
+  --accent-foreground: var(--on-accent);
+  --destructive: oklch(0.505 0.19 27);
+  --destructive-foreground: oklch(0.965 0.02 86);
+  --border: color-mix(in oklab, var(--ink) 12%, transparent);
+  --input: color-mix(in oklab, var(--ink) 20%, transparent);
+  --ring: var(--oxblood);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+/*
+ * Notebook themes. Each theme only re-defines the four base inks/papers;
+ * every semantic token above derives from them, so the marginalia look holds.
+ */
+.theme-linen {
+  --paper: oklch(0.958 0.015 90.2);
+  --sheet: oklch(0.988 0.008 90);
+  --ink: oklch(0.216 0.006 56);
+  --oxblood: oklch(0.394 0.133 25.7);
+  --on-accent: oklch(0.985 0.01 86);
+}
+
+.theme-blossom {
+  --paper: oklch(0.955 0.028 5);
+  --sheet: oklch(0.985 0.012 5);
+  --ink: oklch(0.291 0.015 31.2);
+  --oxblood: oklch(0.575 0.155 4.1);
+  --on-accent: oklch(0.985 0.008 5);
+}
+
+.theme-thistle {
+  --paper: oklch(0.951 0.02 312.4);
+  --sheet: oklch(0.985 0.01 312.4);
+  --ink: oklch(0.245 0.022 305);
+  --oxblood: oklch(0.485 0.115 305);
+  --on-accent: oklch(0.985 0.008 312);
+}
+
+.theme-mocha {
+  --paper: oklch(0.291 0.015 31.2);
+  --sheet: oklch(0.365 0.018 31.2);
+  --ink: oklch(0.945 0.014 85);
+  --oxblood: oklch(0.765 0.078 68.2);
+  --on-accent: oklch(0.245 0.014 31);
+}
+
+.theme-french {
+  --paper: oklch(0.953 0.018 265.5);
+  --sheet: oklch(0.985 0.008 265.5);
+  --ink: oklch(0.225 0.035 265.5);
+  --oxblood: oklch(0.4 0.146 265.5);
+  --on-accent: oklch(0.985 0.008 265);
+}
+
+.theme-shadow {
+  --paper: oklch(0.273 0 89.9);
+  --sheet: oklch(0.345 0 89.9);
+  --ink: oklch(0.955 0.004 90);
+  --oxblood: oklch(0.815 0.098 4.1);
+  --on-accent: oklch(0.245 0 90);
+}
+
+.theme-clay {
+  --paper: oklch(0.925 0.038 78);
+  --sheet: oklch(0.968 0.022 82);
+  --ink: oklch(0.238 0.02 50);
+  --oxblood: oklch(0.5 0.105 58);
+  --on-accent: oklch(0.978 0.015 82);
+}
+
+.theme-icy {
+  --paper: oklch(0.952 0.03 241.2);
+  --sheet: oklch(0.982 0.014 241.2);
+  --ink: oklch(0.235 0.032 250);
+  --oxblood: oklch(0.44 0.13 250);
+  --on-accent: oklch(0.985 0.008 241);
+}
+
+.theme-gunmetal {
+  --paper: oklch(0.342 0.008 240);
+  --sheet: oklch(0.415 0.009 240);
+  --ink: oklch(0.955 0.005 240);
+  --oxblood: oklch(0.86 0.077 241.2);
+  --on-accent: oklch(0.265 0.01 240);
+}
+
+.theme-oldpaper {
+  --paper: oklch(0.845 0.048 80.5);
+  --sheet: oklch(0.915 0.032 82);
+  --ink: oklch(0.225 0.022 62);
+  --oxblood: oklch(0.435 0.118 38);
+  --on-accent: oklch(0.955 0.028 82);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+}
+
+/* Curling page turn */
+.notebook-flip-stage{animation:curl-fade .76s linear both}
+@keyframes curl-fade{0%,100%{opacity:0}8%,86%{opacity:1}}
+.curl-wrap{position:absolute;inset:0;perspective:2200px}
+.curl-hinge,.curl-shadow{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left}
+.curl-hinge{transform-style:preserve-3d;animation:curl-turn .76s cubic-bezier(.45,.05,.35,1) both}
+@keyframes curl-turn{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+.curl-strip{position:absolute;top:0;bottom:0;left:100%;width:100%;transform-origin:left;transform-style:preserve-3d;animation:curl-bend .76s ease-in-out both}
+.curl-hinge>.curl-strip{left:0;width:12.5%}
+@keyframes curl-bend{0%,100%{transform:rotateY(0)}28%{transform:rotateY(5deg)}72%{transform:rotateY(-3deg)}}
+.curl-face{position:absolute;inset:0 -1px 0 0;backface-visibility:hidden;background:repeating-linear-gradient(transparent 0 31px,color-mix(in oklab,var(--ink) 11%,transparent) 31px 32px),var(--sheet)}
+.curl-back{transform:rotateY(180deg)}
+.curl-face::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,color-mix(in oklab,var(--ink) calc(var(--i)*2.2%),transparent),color-mix(in oklab,var(--ink) calc((var(--i) + 1)*2.2%),transparent));animation:curl-shade .76s ease-in-out both}
+@keyframes curl-shade{45%{opacity:1}}
+.curl-shadow{background:linear-gradient(90deg,color-mix(in oklab,var(--ink) 30%,transparent),transparent);animation:curl-cast .76s ease-in-out both}
+@keyframes curl-cast{0%{transform:scaleX(1);opacity:0}25%{opacity:1}50%{transform:scaleX(0)}75%{opacity:1}100%{transform:scaleX(-1);opacity:0}}
+@media (max-width:640px){.curl-hinge,.curl-shadow{left:0;width:100%}}
