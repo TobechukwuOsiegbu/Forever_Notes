@@ -11,9 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedPairingRouteImport } from './routes/_authenticated/pairing'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAuditRouteImport } from './routes/admin/audit'
+import { Route as AdminLettersRouteImport } from './routes/admin/letters'
+import { Route as AdminPairsRouteImport } from './routes/admin/pairs'
+import { Route as AdminStorageRouteImport } from './routes/admin/storage'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AuthenticatedPovIndexRouteImport } from './routes/_authenticated/pov.index'
 import { Route as AuthenticatedPovNewRouteImport } from './routes/_authenticated/pov.new'
 import { Route as AuthenticatedTheirsIndexRouteImport } from './routes/_authenticated/theirs.index'
@@ -30,6 +37,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -44,6 +56,36 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminLettersRoute = AdminLettersRouteImport.update({
+  id: '/letters',
+  path: '/letters',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminPairsRoute = AdminPairsRouteImport.update({
+  id: '/pairs',
+  path: '/pairs',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminStorageRoute = AdminStorageRouteImport.update({
+  id: '/storage',
+  path: '/storage',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AuthenticatedPovIndexRoute = AuthenticatedPovIndexRouteImport.update({
   id: '/pov/',
@@ -79,9 +121,16 @@ const AuthenticatedPovIdEditRoute = AuthenticatedPovIdEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/pairing': typeof AuthenticatedPairingRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/letters': typeof AdminLettersRoute
+  '/admin/pairs': typeof AdminPairsRoute
+  '/admin/storage': typeof AdminStorageRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/': typeof AdminIndexRoute
   '/pov/new': typeof AuthenticatedPovNewRoute
   '/theirs/$id': typeof AuthenticatedTheirsIdRoute
   '/pov/': typeof AuthenticatedPovIndexRoute
@@ -94,6 +143,12 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/pairing': typeof AuthenticatedPairingRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/letters': typeof AdminLettersRoute
+  '/admin/pairs': typeof AdminPairsRoute
+  '/admin/storage': typeof AdminStorageRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin': typeof AdminIndexRoute
   '/pov/new': typeof AuthenticatedPovNewRoute
   '/theirs/$id': typeof AuthenticatedTheirsIdRoute
   '/pov': typeof AuthenticatedPovIndexRoute
@@ -105,9 +160,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/pairing': typeof AuthenticatedPairingRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/letters': typeof AdminLettersRoute
+  '/admin/pairs': typeof AdminPairsRoute
+  '/admin/storage': typeof AdminStorageRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/': typeof AdminIndexRoute
   '/_authenticated/pov/new': typeof AuthenticatedPovNewRoute
   '/_authenticated/theirs/$id': typeof AuthenticatedTheirsIdRoute
   '/_authenticated/pov/': typeof AuthenticatedPovIndexRoute
@@ -119,9 +181,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/auth'
     | '/pairing'
     | '/settings'
+    | '/admin/audit'
+    | '/admin/letters'
+    | '/admin/pairs'
+    | '/admin/storage'
+    | '/admin/users'
+    | '/admin/'
     | '/pov/new'
     | '/theirs/$id'
     | '/pov/'
@@ -134,6 +203,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pairing'
     | '/settings'
+    | '/admin/audit'
+    | '/admin/letters'
+    | '/admin/pairs'
+    | '/admin/storage'
+    | '/admin/users'
+    | '/admin'
     | '/pov/new'
     | '/theirs/$id'
     | '/pov'
@@ -144,9 +219,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/admin'
     | '/auth'
     | '/_authenticated/pairing'
     | '/_authenticated/settings'
+    | '/admin/audit'
+    | '/admin/letters'
+    | '/admin/pairs'
+    | '/admin/storage'
+    | '/admin/users'
+    | '/admin/'
     | '/_authenticated/pov/new'
     | '/_authenticated/theirs/$id'
     | '/_authenticated/pov/'
@@ -158,6 +240,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
 }
 
@@ -175,6 +258,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -197,6 +287,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/settings'
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/audit': {
+      id: '/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/letters': {
+      id: '/admin/letters'
+      path: '/letters'
+      fullPath: '/admin/letters'
+      preLoaderRoute: typeof AdminLettersRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/pairs': {
+      id: '/admin/pairs'
+      path: '/pairs'
+      fullPath: '/admin/pairs'
+      preLoaderRoute: typeof AdminPairsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/storage': {
+      id: '/admin/storage'
+      path: '/storage'
+      fullPath: '/admin/storage'
+      preLoaderRoute: typeof AdminStorageRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/_authenticated/pov/': {
       id: '/_authenticated/pov/'
@@ -268,9 +400,32 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface AdminRouteRouteChildren {
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminLettersRoute: typeof AdminLettersRoute
+  AdminPairsRoute: typeof AdminPairsRoute
+  AdminStorageRoute: typeof AdminStorageRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAuditRoute: AdminAuditRoute,
+  AdminLettersRoute: AdminLettersRoute,
+  AdminPairsRoute: AdminPairsRoute,
+  AdminStorageRoute: AdminStorageRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
   AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
