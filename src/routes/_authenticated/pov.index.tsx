@@ -33,11 +33,7 @@ function MyPov() {
 
           <WriteNewCard />
 
-          {letters.length > 0 ? (
-            <LetterList letters={letters} />
-          ) : (
-            <EmptyLedger />
-          )}
+          {letters.length > 0 ? <LetterList letters={letters} /> : <EmptyLedger />}
 
           <GuidanceSection partnerName={partnerName} />
         </div>
@@ -65,7 +61,9 @@ function PovLandingHeader({
         {letterCount > 0 ? "Your side of the notebook" : "A blank page awaits"}
       </h1>
       {tagline ? (
-        <p className="mt-3 break-words font-hand text-3xl leading-snug text-oxblood/80 sm:text-4xl">{tagline}</p>
+        <p className="mt-3 break-words font-hand text-3xl leading-snug text-oxblood/80 sm:text-4xl">
+          {tagline}
+        </p>
       ) : (
         <p className="mt-3 text-sm text-ink/40">
           <Link to="/pairing" className="text-oxblood hover:underline">
@@ -133,9 +131,7 @@ function LetterList({ letters }: { letters: Letter[] }) {
                 <h3 className="break-words font-display text-xl italic group-hover:text-oxblood">
                   {letter.title}
                 </h3>
-                <p className="mt-1 line-clamp-1 text-sm text-ink/60">
-                  {excerpt(letter.body)}
-                </p>
+                <p className="mt-1 line-clamp-1 text-sm text-ink/60">{excerpt(letter.body)}</p>
               </div>
               <span className="hidden font-mono text-[10px] uppercase tracking-widest text-ink/30 transition-colors group-hover:text-oxblood sm:inline">
                 Read →

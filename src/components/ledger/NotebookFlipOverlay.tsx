@@ -55,22 +55,24 @@ export function NotebookFlipOverlay() {
       {!isClose && <div className="notebook-spine-crease-center" />}
 
       {isClose ? (
-        <>{/* Two-sided turning cotton sheet */}
-      <div className={leafClass}>
-        <div className="notebook-face notebook-face-front">
-          <div className="notebook-ruled-lines" />
-          <div className="notebook-margin-rule" />
-          <div className="notebook-inner-gutter" />
-          <div className="notebook-leaf-specular" />
-        </div>
+        <>
+          {/* Two-sided turning cotton sheet */}
+          <div className={leafClass}>
+            <div className="notebook-face notebook-face-front">
+              <div className="notebook-ruled-lines" />
+              <div className="notebook-margin-rule" />
+              <div className="notebook-inner-gutter" />
+              <div className="notebook-leaf-specular" />
+            </div>
 
-        <div className="notebook-face notebook-face-back">
-          <div className="notebook-ruled-lines" />
-          <div className="notebook-margin-rule-back" />
-          <div className="notebook-inner-gutter-back" />
-          <div className="notebook-leaf-specular" />
-        </div>
-      </div></>
+            <div className="notebook-face notebook-face-back">
+              <div className="notebook-ruled-lines" />
+              <div className="notebook-margin-rule-back" />
+              <div className="notebook-inner-gutter-back" />
+              <div className="notebook-leaf-specular" />
+            </div>
+          </div>
+        </>
       ) : (
         <div className="curl-wrap" style={isBackward ? { transform: "scaleX(-1)" } : undefined}>
           <div className="curl-shadow" />

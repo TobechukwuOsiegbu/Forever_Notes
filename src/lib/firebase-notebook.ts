@@ -398,6 +398,7 @@ export async function saveProfile(input: ProfileInput): Promise<ProfileRow> {
       }).catch(() => {});
     }
     const updatedSnap = await getDoc(userRef);
+    if (!updatedSnap.exists()) throw new Error("Profile no longer exists");
     return mapUserDocToProfileRow(updatedSnap.data() as FirestoreUserDoc);
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, `users/${current.id}`);

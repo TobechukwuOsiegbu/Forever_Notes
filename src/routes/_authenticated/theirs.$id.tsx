@@ -37,7 +37,7 @@ function TheirLetter() {
             </div>
           );
         }
-        return <LetterView letter={letter} readOnly />;
+        return <LetterView key={letter.id} letter={letter} readOnly />;
       }}
     </PovLedger>
   );

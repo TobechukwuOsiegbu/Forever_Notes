@@ -21,7 +21,12 @@ export type Theme = {
 /** The first entry is always the default theme. */
 export const THEMES: Theme[] = [
   { id: "linen", name: "Soft Linen", hex: "#F5F1E6", swatch: ["#F5F1E6", "#2B2724", "#6B2C22"] },
-  { id: "blossom", name: "Cherry Blossom", hex: "#F9A8BB", swatch: ["#FDEBEF", "#332927", "#C24B62"] },
+  {
+    id: "blossom",
+    name: "Cherry Blossom",
+    hex: "#F9A8BB",
+    swatch: ["#FDEBEF", "#332927", "#C24B62"],
+  },
   { id: "thistle", name: "Thistle", hex: "#D6C8DF", swatch: ["#F2ECF6", "#2C2833", "#6E4E86"] },
   { id: "mocha", name: "Deep Mocha", hex: "#332927", swatch: ["#332927", "#F2EBE6", "#D4AA7D"] },
   { id: "french", name: "French Blue", hex: "#213F95", swatch: ["#EDF0FA", "#1B2340", "#213F95"] },

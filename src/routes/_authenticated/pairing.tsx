@@ -8,7 +8,8 @@ import { APP_NAME, DEFAULT_NOTEBOOK_TITLE, NOTEBOOK_TITLE } from "@/lib/letters"
 import { useNotebook, usePairWithCode, useUpsertProfile } from "@/lib/use-notebook";
 
 const title = `Pairing — ${NOTEBOOK_TITLE}`;
-const description = "Share your pairing code, or enter your significant other's to bind the two notebooks.";
+const description =
+  "Share your pairing code, or enter your significant other's to bind the two notebooks.";
 
 export const Route = createFileRoute("/_authenticated/pairing")({
   head: () => ({

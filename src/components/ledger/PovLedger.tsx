@@ -30,7 +30,11 @@ export function PovLedger({
 
   const body = (() => {
     if (isPending) {
-      return <p className="animate-paper font-mono text-xs uppercase text-ink/50">Opening the notebook…</p>;
+      return (
+        <p className="animate-paper font-mono text-xs uppercase text-ink/50">
+          Opening the notebook…
+        </p>
+      );
     }
     if (error) {
       return (
@@ -57,7 +61,8 @@ export function PovLedger({
       partnerName,
       notebookTitle: notebookTitle ?? null,
       tagline:
-        (side === "mine" ? data?.profile?.notebook_tagline : data?.partner?.notebook_tagline) ?? null,
+        (side === "mine" ? data?.profile?.notebook_tagline : data?.partner?.notebook_tagline) ??
+        null,
     });
   })();
 
@@ -69,9 +74,7 @@ export function PovLedger({
       volume={volume}
       indexLabel={side === "mine" ? "My entries" : `${partnerName ?? "Their"} entries`}
       notebookTitle={notebookTitle ?? undefined}
-      emptyIndex={
-        side === "mine" ? "Nothing filed yet." : "They have not written anything yet."
-      }
+      emptyIndex={side === "mine" ? "Nothing filed yet." : "They have not written anything yet."}
     >
       {body}
     </LedgerShell>

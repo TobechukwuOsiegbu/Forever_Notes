@@ -12,9 +12,11 @@ export function LetterView({ letter, readOnly = false }: { letter: Letter; readO
   return (
     <article className="animate-paper relative [animation-delay:150ms]">
       <div className="absolute -right-36 top-0 hidden w-28 xl:block">
-        <div className="mb-2 -rotate-12 font-hand text-2xl text-oxblood/70">{letter.marginalia}</div>
+        <div className="mb-2 -rotate-12 font-hand text-2xl text-oxblood/70">
+          {letter.marginalia}
+        </div>
         <div className="font-mono text-[9px] leading-relaxed uppercase text-ink/40">
-          {letter.editedAt ? `WRIITEN ${longDate(letter.editedAt).toUpperCase()}` : "Never revised"}
+          {letter.editedAt ? `WRITTEN ${longDate(letter.editedAt).toUpperCase()}` : "Never revised"}
         </div>
       </div>
 

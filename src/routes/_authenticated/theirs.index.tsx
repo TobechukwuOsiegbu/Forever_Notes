@@ -27,9 +27,7 @@ function TheirPov() {
         if (!latest) {
           return (
             <div className="animate-paper">
-              <h1 className="font-display text-4xl italic">
-                {partnerName} has not written yet
-              </h1>
+              <h1 className="font-display text-4xl italic">{partnerName} has not written yet</h1>
               <p className="mt-4 text-lg text-ink/70">
                 Their letters will be bound here as soon as they file one.
               </p>

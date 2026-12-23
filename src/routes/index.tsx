@@ -26,7 +26,7 @@ function Landing() {
         <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-oxblood/70">
           A notebook kept by two
         </p>
-        <h1 className="mt-6 text-balance font-display text-5xl font-semibold italic leading-tight">
+        <h1 className="mt-6 text-balance font-script text-[2.75rem] font-normal not-italic leading-[1.15] tracking-[0.01em] sm:text-[3.5rem] md:text-[3.75rem]">
           {NOTEBOOK_TITLE}
         </h1>
         <p className="mt-8 text-xl leading-relaxed text-ink/80">

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/pov/$id/edit")({
 function EditLetter() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
-  const { data } = useNotebook();
+  const { data, isPending } = useNotebook();
   const update = useUpdateLetter();
   const letter = data?.mine.find((entry) => entry.id === id);
   const myName = data?.profile?.display_name ?? "";
@@ -40,8 +40,13 @@ function EditLetter() {
       indexLabel="My entries"
       emptyIndex="Nothing filed yet."
     >
-      {letter ? (
+      {isPending ? (
+        <p className="animate-paper font-mono text-xs uppercase text-ink/50">
+          Opening the notebook…
+        </p>
+      ) : letter ? (
         <LetterEditor
+          key={letter.id}
           heading={`Revising entry no. ${letter.entryNo}`}
           saveLabel={update.isPending ? "Saving…" : "Save revision"}
           initial={{
@@ -63,9 +68,7 @@ function EditLetter() {
           onDiscard={() => navigate({ to: "/pov/$id", params: { id } })}
         />
       ) : (
-        <p className="animate-paper font-display text-2xl italic">
-          That entry is not in your POV.
-        </p>
+        <p className="animate-paper font-display text-2xl italic">That entry is not in your POV.</p>
       )}
     </LedgerShell>
   );

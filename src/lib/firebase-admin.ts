@@ -551,7 +551,9 @@ export async function deleteAdminUser(targetUserId: string): Promise<{ ok: true 
       query(collection(db, "letters"), where("authorId", "==", targetUserId), limit(500)),
     );
     for (const letterDoc of lettersSnap.docs) {
-      const revsSnap = await getDocs(collection(db, "letters", letterDoc.id, "revisions"));
+      const revsSnap = await getDocs(
+        query(collection(db, "letters", letterDoc.id, "revisions"), limit(200)),
+      );
       for (const revDoc of revsSnap.docs) {
         await deleteDoc(revDoc.ref);
       }
@@ -703,7 +705,9 @@ export async function adminDeleteLetter(letterId: string): Promise<{ ok: true }>
     const snap = await getDoc(letterRef);
     const existing = snap.exists() ? (snap.data() as { title?: string; signature?: string }) : null;
 
-    const revsSnap = await getDocs(collection(db, "letters", letterId, "revisions"));
+    const revsSnap = await getDocs(
+      query(collection(db, "letters", letterId, "revisions"), limit(200)),
+    );
     for (const revDoc of revsSnap.docs) {
       await deleteDoc(revDoc.ref);
     }
@@ -730,7 +734,9 @@ export async function adminDeleteRevision(
   const { adminId, adminName } = await assertAdmin();
 
   try {
-    const revsSnap = await getDocs(collection(db, "letters", letterId, "revisions"));
+    const revsSnap = await getDocs(
+      query(collection(db, "letters", letterId, "revisions"), limit(200)),
+    );
     if (revsSnap.size <= 1) {
       throw new Error("Cannot delete the sole remaining revision; delete the manuscript instead");
     }
