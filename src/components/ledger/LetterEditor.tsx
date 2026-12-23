@@ -1,5 +1,16 @@
 import { useState } from "react";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { PaperSheet } from "./PaperSheet";
 
 export type EditorDraft = {
@@ -16,12 +27,16 @@ export function LetterEditor({
   saveLabel,
   onSave,
   onDiscard,
+  onDelete,
+  isDeleting = false,
 }: {
   heading: string;
   initial: EditorDraft;
   saveLabel: string;
   onSave: (draft: EditorDraft) => void;
   onDiscard: () => void;
+  onDelete?: () => void;
+  isDeleting?: boolean;
 }) {
   const [draft, setDraft] = useState<EditorDraft>(initial);
   const set = (key: keyof EditorDraft, value: string) =>
@@ -95,20 +110,57 @@ export function LetterEditor({
               </label>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <button
                 type="submit"
-                className="bg-oxblood px-6 py-2 text-xs font-medium tracking-widest uppercase text-primary-foreground transition-transform hover:-translate-y-px"
+                disabled={isDeleting}
+                className="bg-oxblood px-6 py-2 text-xs font-medium tracking-widest uppercase text-primary-foreground transition-transform hover:-translate-y-px disabled:opacity-50"
               >
                 {saveLabel}
               </button>
               <button
                 type="button"
+                disabled={isDeleting}
                 onClick={onDiscard}
-                className="px-5 py-2 text-xs font-medium tracking-widest uppercase text-ink/60 transition-colors hover:text-oxblood"
+                className="px-5 py-2 text-xs font-medium tracking-widest uppercase text-ink/60 transition-colors hover:text-oxblood disabled:opacity-50"
               >
                 Discard
               </button>
+              {onDelete && (
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <button
+                      type="button"
+                      disabled={isDeleting}
+                      className="ml-auto border border-oxblood/30 px-5 py-2 text-xs font-medium tracking-widest uppercase text-oxblood transition-colors hover:border-oxblood hover:bg-oxblood hover:text-primary-foreground disabled:opacity-50"
+                    >
+                      {isDeleting ? "Deleting…" : "Delete"}
+                    </button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="rounded-none border-ink/15 bg-sheet text-ink">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle className="font-display text-2xl italic font-normal">
+                        Delete this letter?
+                      </AlertDialogTitle>
+                      <AlertDialogDescription className="text-ink/70">
+                        This permanently removes the letter, its revision history, and any replies.
+                        This cannot be undone.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter className="gap-2 sm:space-x-0">
+                      <AlertDialogCancel className="rounded-none border-ink/20 bg-transparent font-mono text-xs tracking-widest uppercase text-ink/70 hover:bg-ink/5 hover:text-ink">
+                        Cancel
+                      </AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={onDelete}
+                        className="rounded-none bg-oxblood font-mono text-xs tracking-widest uppercase text-primary-foreground hover:bg-oxblood/90"
+                      >
+                        Delete letter
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
             </div>
           </footer>
         </form>

@@ -1,12 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import { useNotifications } from "@/lib/use-notifications";
+import { ReplyBox } from "./ReplyBox";
 import { PaperSheet } from "./PaperSheet";
 import { longDate, type Letter } from "@/lib/letters";
 
 export function LetterView({ letter, readOnly = false }: { letter: Letter; readOnly?: boolean }) {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [viewing, setViewing] = useState<string | null>(null);
+  const { markSeen } = useNotifications();
+  useEffect(() => {
+    if (readOnly) markSeen([letter]);
+  });
   const shown = viewing ? letter.revisions.find((r) => r.id === viewing) : null;
 
   return (
@@ -125,6 +131,7 @@ export function LetterView({ letter, readOnly = false }: { letter: Letter; readO
           ))}
         </ul>
       )}
+      <ReplyBox key={letter.id} letterId={letter.id} />
     </article>
   );
 }

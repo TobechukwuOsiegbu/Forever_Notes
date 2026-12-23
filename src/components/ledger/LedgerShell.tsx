@@ -9,6 +9,7 @@ import { auth } from "@/integrations/firebase/client";
 import { APP_NAME, excerpt, groupBySeason, shortDate, type Letter } from "@/lib/letters";
 import { getFlipDirection, isPlainLeftClick, triggerNotebookFlip } from "@/lib/page-flip";
 import { useNotebook } from "@/lib/use-notebook";
+import { NotificationBell } from "./NotificationBell";
 import { ThemePicker } from "./ThemePicker";
 
 export function LedgerShell({
@@ -83,7 +84,8 @@ export function LedgerShell({
               </span>
             </div>
           </div>
-          <div className="col-start-2 row-start-1 justify-self-end sm:ml-4 sm:shrink-0">
+          <div className="col-start-2 row-start-1 flex gap-2 justify-self-end sm:ml-4 sm:shrink-0">
+            <NotificationBell />
             <ThemePicker />
           </div>
         </div>
@@ -91,7 +93,7 @@ export function LedgerShell({
           <Link
             to="/pov"
             onClick={handleNavFlip("/pov")}
-            className="flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
+            className="nav-ink flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
             activeProps={{ className: "text-oxblood" }}
           >
             My POV
@@ -99,7 +101,7 @@ export function LedgerShell({
           <Link
             to="/theirs"
             onClick={handleNavFlip("/theirs")}
-            className="flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
+            className="nav-ink flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
             activeProps={{ className: "text-oxblood" }}
           >
             Their POV
@@ -107,7 +109,7 @@ export function LedgerShell({
           <Link
             to="/pairing"
             onClick={handleNavFlip("/pairing")}
-            className="flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
+            className="nav-ink flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
             activeProps={{ className: "text-oxblood" }}
           >
             Pairing
@@ -115,7 +117,7 @@ export function LedgerShell({
           <Link
             to="/settings"
             onClick={handleNavFlip("/settings")}
-            className="flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
+            className="nav-ink flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
             activeProps={{ className: "text-oxblood" }}
           >
             Settings
@@ -124,7 +126,7 @@ export function LedgerShell({
             <Link
               to="/admin"
               onClick={handleNavFlip("/admin")}
-              className="flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
+              className="nav-ink flex min-h-11 items-center border-t border-ink/10 py-2 transition-colors hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
               activeProps={{ className: "text-oxblood" }}
             >
               Console
@@ -134,7 +136,7 @@ export function LedgerShell({
             <Link
               to="/pov/new"
               onClick={handleNavFlip("/pov/new")}
-              className="flex min-h-11 items-center border-t border-ink/10 py-2 text-oxblood transition-opacity hover:opacity-70 sm:min-h-0 sm:border-0 sm:py-0"
+              className="nav-ink flex min-h-11 items-center border-t border-ink/10 py-2 text-oxblood transition-opacity hover:opacity-70 sm:min-h-0 sm:border-0 sm:py-0"
             >
               + New Draft
             </Link>
@@ -144,7 +146,7 @@ export function LedgerShell({
             variant="ghost"
             size="sm"
             onClick={signOut}
-            className="h-auto min-h-11 justify-start rounded-none border-t border-ink/10 px-0 py-2 text-left text-sm font-medium tracking-widest uppercase text-ink/50 transition-colors hover:bg-transparent hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
+            className="nav-ink h-auto min-h-11 justify-start rounded-none border-t border-ink/10 px-0 py-2 text-left text-sm font-medium tracking-widest uppercase text-ink/50 transition-colors hover:bg-transparent hover:text-oxblood sm:min-h-0 sm:border-0 sm:py-0"
           >
             Sign out
           </Button>

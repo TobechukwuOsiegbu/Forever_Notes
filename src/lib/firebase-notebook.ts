@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -631,5 +632,34 @@ export async function runPairing(
     return { ok: true, partner_name: pairData.displayName };
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, `pairCodes/${normalized}`);
+  }
+}
+
+export async function removeLetter(letterId: string): Promise<{ id: string }> {
+  const current = await ensureUserProfile();
+  const letterRef = doc(db, "letters", letterId);
+
+  try {
+    const snap = await getDoc(letterRef);
+    if (!snap.exists()) throw new Error("Letter not found");
+    const authorId = (snap.data() as { authorId?: string }).authorId;
+    if (authorId !== current.id) {
+      throw new Error("You can only delete your own letters");
+    }
+
+    const [revsSnap, repliesSnap] = await Promise.all([
+      getDocs(query(collection(db, "letters", letterId, "revisions"), limit(200))),
+      getDocs(query(collection(db, "letters", letterId, "replies"), limit(200))),
+    ]);
+
+    await Promise.all([
+      ...revsSnap.docs.map((d) => deleteDoc(d.ref)),
+      ...repliesSnap.docs.map((d) => deleteDoc(d.ref)),
+    ]);
+
+    await deleteDoc(letterRef);
+    return { id: letterId };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, `letters/${letterId}`);
   }
 }

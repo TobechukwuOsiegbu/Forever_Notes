@@ -687,3 +687,67 @@ html.theme-washing * {
 .curl-shadow{background:linear-gradient(90deg,color-mix(in oklab,var(--ink) 30%,transparent),transparent);animation:curl-cast .76s ease-in-out both}
 @keyframes curl-cast{0%{transform:scaleX(1);opacity:0}25%{opacity:1}50%{transform:scaleX(0)}75%{opacity:1}100%{transform:scaleX(-1);opacity:0}}
 @media (max-width:640px){.curl-hinge,.curl-shadow{left:0;width:100%}}
+
+/* Navigation hover: the link lifts and an ink line draws beneath it. */
+.nav-ink {
+  position: relative;
+  transition: color 0.2s, opacity 0.2s, transform 0.2s;
+}
+.nav-ink::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1.5px;
+  background: var(--oxblood);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+@media (min-width: 40rem) {
+  .nav-ink::after {
+    bottom: -6px;
+  }
+}
+.nav-ink:focus-visible::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .nav-ink:hover {
+    transform: translateY(-2px);
+  }
+  .nav-ink:hover::after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-ink,
+  .nav-ink::after {
+    transition: none;
+  }
+  .nav-ink:hover {
+    transform: none;
+  }
+}
+
+/* Filing a letter: fold into an envelope, then fly off as a paper plane. */
+.send-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 3rem; overflow: hidden; background: var(--paper); animation: send-fade 0.25s both; }
+.send-stage { position: relative; width: 220px; height: 140px; }
+.send-env { position: absolute; inset: 0; animation: env-leave 0.4s 2s ease-in forwards; }
+.send-env > * { position: absolute; }
+.env-back { inset: 0; background: color-mix(in srgb, var(--ink) 14%, var(--sheet)); }
+.env-letter { inset: 10px 14px; z-index: 2; background: repeating-linear-gradient(var(--sheet) 0 15px, color-mix(in srgb, var(--ink) 18%, var(--sheet)) 15px 16px); box-shadow: 0 2px 8px #0002; animation: letter-in 0.8s 0.2s ease-in-out both; }
+.env-front { inset: 0; z-index: 3; background: color-mix(in srgb, var(--ink) 6%, var(--sheet)); clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.env-flap { inset: 0 0 auto; height: 60%; background: color-mix(in srgb, var(--oxblood) 24%, var(--sheet)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; animation: flap-shut 0.5s 1s ease-in-out both; }
+.env-seal { left: calc(50% - 17px); top: calc(58% - 17px); z-index: 5; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--oxblood); color: var(--sheet); animation: seal-stamp 0.35s 1.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.send-plane { position: absolute; left: 25px; top: 20px; width: 180px; overflow: visible; opacity: 0; animation: plane-fly 1.3s 2.2s cubic-bezier(0.5, 0, 0.75, 0.4) forwards; }
+@keyframes send-fade { from { opacity: 0; } }
+@keyframes letter-in { from { transform: translateY(-110px); opacity: 0; } }
+@keyframes flap-shut { from { transform: rotateX(180deg); z-index: 1; } 49% { z-index: 1; } 50% { z-index: 4; } to { transform: rotateX(0); z-index: 4; } }
+@keyframes seal-stamp { from { transform: scale(2.2); opacity: 0; } }
+@keyframes env-leave { to { transform: scale(0.35) rotate(-20deg); opacity: 0; } }
+@keyframes plane-fly {
+  0% { opacity: 0; transform: scale(0.4); }
+  25% { opacity: 1; transform: scale(1); }
+  45% { opacity: 1; transform: translate(-26px, 16px) rotate(6deg); }
+  100% { opacity: 1; transform: translate(75vw, -65vh) rotate(-8deg) scale(0.6); }
+}

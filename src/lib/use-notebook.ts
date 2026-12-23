@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   insertLetter,
   loadNotebook,
+  removeLetter,
   reviseLetter,
   runPairing,
   saveAvatar,
@@ -33,6 +34,14 @@ export function useUpdateLetter() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ data }: { data: DraftInput & { id: string } }) => reviseLetter(data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: notebookKey }),
+  });
+}
+
+export function useDeleteLetter() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ data }: { data: { id: string } }) => removeLetter(data.id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: notebookKey }),
   });
 }

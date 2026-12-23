@@ -274,6 +274,40 @@
         "createdAt"
       ]
     },
+    "LetterReply": {
+      "title": "LetterReply",
+      "description": "A short reply attached to a parent letter by its author or paired partner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "authorId", "authorName", "body", "createdAt"]
+    },
     "Portrait": {
       "title": "Portrait",
       "description": "Compressed writer portrait asset tracked for profile display and curator cleanup.",
@@ -448,6 +482,10 @@
     "/letters/{letterId}/revisions/{revisionId}": {
       "schema": { "$ref": "#/entities/LetterRevision" },
       "description": "Revision snapshots scoped to a parent letter."
+    },
+    "/letters/{letterId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/LetterReply" },
+      "description": "Reply thread entries scoped to a parent letter; readable by author, paired partner, or admin."
     },
     "/portraits/{portraitId}": {
       "schema": { "$ref": "#/entities/Portrait" },

@@ -557,6 +557,12 @@ export async function deleteAdminUser(targetUserId: string): Promise<{ ok: true 
       for (const revDoc of revsSnap.docs) {
         await deleteDoc(revDoc.ref);
       }
+      const repliesSnap = await getDocs(
+        query(collection(db, "letters", letterDoc.id, "replies"), limit(200)),
+      );
+      for (const replyDoc of repliesSnap.docs) {
+        await deleteDoc(replyDoc.ref);
+      }
       await deleteDoc(letterDoc.ref);
     }
 
@@ -710,6 +716,12 @@ export async function adminDeleteLetter(letterId: string): Promise<{ ok: true }>
     );
     for (const revDoc of revsSnap.docs) {
       await deleteDoc(revDoc.ref);
+    }
+    const repliesSnap = await getDocs(
+      query(collection(db, "letters", letterId, "replies"), limit(200)),
+    );
+    for (const replyDoc of repliesSnap.docs) {
+      await deleteDoc(replyDoc.ref);
     }
     await deleteDoc(letterRef);
 

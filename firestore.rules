@@ -321,6 +321,32 @@ service cloud.firestore {
 
       allow delete: if isAdmin() || (isVerified() && isValidId(letterId) && existing().authorId == request.auth.uid);
 
+      match /replies/{replyId} {
+        function letterAuthor() {
+          return get(/databases/$(database)/documents/letters/$(letterId)).data.authorId;
+        }
+
+        allow read: if isVerified()
+          && (letterAuthor() == request.auth.uid || isPartnerOf(letterAuthor()) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(replyId)
+          && (letterAuthor() == request.auth.uid || isPartnerOf(letterAuthor()))
+          && incoming().keys().hasAll(['id', 'authorId', 'authorName', 'body', 'createdAt'])
+          && incoming().keys().hasOnly(['id', 'authorId', 'authorName', 'body', 'createdAt'])
+          && incoming().id == replyId
+          && incoming().authorId == request.auth.uid
+          && incoming().authorName is string && incoming().authorName.size() >= 1 && incoming().authorName.size() <= 80
+          && incoming().body is string && incoming().body.size() >= 1 && incoming().body.size() <= 500
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isAdmin() || (
+          isVerified() && isValidId(letterId) && isValidId(replyId) && (
+            existing().authorId == request.auth.uid ||
+            (exists(/databases/$(database)/documents/letters/$(letterId)) && letterAuthor() == request.auth.uid)
+          )
+        );
+      }
+
       match /revisions/{revisionId} {
         function parentLetter() {
           return get(/databases/$(database)/documents/letters/$(letterId)).data;
